@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Recommendation AB Testing Results</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <header class="animate-in">
+        <div class="container">
+            <h1 class="hero-title">Product Recommendation<br>Comparison</h1>
+            <p class="hero-subtitle">GCP vs AWS: Comprehensive Analysis & A/B Testing Results</p>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- WORKFLOW SECTION -->
+        <section id="workflow" class="animate-in delay-1">
+            <h2 class="section-title">Workflow Architecture</h2>
+
+            <div class="workflow-grid">
+                <!-- Center Segment Box Removed -->
+
+                <!-- GCP Column -->
+                <div class="workflow-column gcp-col">
+                    <div class="col-header">
+                        <span class="gcp-tag">GCP</span>
+                    </div>
+
+                    <div class="diagram-block model-training-block">
+                        <div class="diagram-title">Model Training</div>
+
+                        <!-- Import Data Sub-Card -->
+                        <div class="import-data-container">
+                            <div class="sub-card-header">Import Data</div>
+                            <div class="import-data-card">
+                                <div class="activity-pill">Add To Cart</div>
+                                <div class="activity-pill">Purchase</div>
+                                <div class="activity-pill">Homepage View</div>
+                                <div class="activity-pill">Detail Page View</div>
+                                <div class="activity-pill">Shopping Cart</div>
+                                <div class="activity-pill">Product Schema</div>
+                            </div>
+                        </div>
+
+                        <!-- Cost Section -->
+                        <div class="cost-section-red">
+                            <div class="cost-row-red">
+                                <span class="cost-desc">Training Fee (Every 90 Days)</span>
+                                <span class="cost-badge-red">Cost: 100</span>
+                            </div>
+                            <div class="cost-row-red">
+                                <span class="cost-desc">Tuning Fee (Every Day)</span>
+                                <span class="cost-badge-red">Cost: 15</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="diagram-block daily-prediction-block">
+                        <div class="diagram-title">Daily Prediction</div>
+
+                        <!-- Prediction Flow -->
+                        <div class="prediction-flow-container">
+                            <div class="flow-step">
+                                <span class="step-label">Input</span>
+                                <div class="step-box">Segment Table</div>
+                            </div>
+                            <div class="flow-arrow">&rarr;</div>
+                            <div class="flow-step highlight-step">
+                                <span class="step-label">User Base</span>
+                                <div class="step-box highlight-box-gcp">
+                                    <div class="box-title">Cookie ID</div>
+                                    <div class="box-desc">with Item Views</div>
+                                </div>
+                            </div>
+                            <div class="flow-arrow">&rarr;</div>
+                            <div class="flow-step">
+                                <span class="step-label">Output</span>
+                                <div class="step-box">Prediction Results</div>
+                            </div>
+                        </div>
+
+                        <!-- Cost Section -->
+                        <div class="cost-section-red">
+                            <div class="cost-row-red">
+                                <span class="cost-desc">Prediction Usage</span>
+                                <span class="cost-badge-red">0.27 per 1000 (148K Data)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AWS Column -->
+                <div class="workflow-column aws-col">
+                    <div class="col-header">
+                        <span class="aws-tag">AWS</span>
+                    </div>
+
+                    <div class="diagram-block model-training-block">
+                        <div class="diagram-title">Model Training</div>
+
+                        <!-- Import Data Sub-Card -->
+                        <div class="import-data-container">
+                            <div class="sub-card-header">Import Data</div>
+                            <div class="import-data-card">
+                                <div class="activity-pill">Add To Cart</div>
+                                <div class="activity-pill">Purchase</div>
+                                <div class="activity-pill">View Item List</div>
+                                <div class="activity-pill">Product Schema</div>
+                            </div>
+                        </div>
+
+                        <!-- Cost Section -->
+                        <div class="cost-section-red">
+                            <div class="cost-row-red">
+                                <span class="cost-desc">Training Fee (Every 28 Days)</span>
+                                <span class="cost-badge-red">0.002 per 1000 (6M Data)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="diagram-block daily-prediction-block">
+                        <div class="diagram-title">Daily Prediction</div>
+
+                        <!-- Prediction Flow -->
+                        <div class="prediction-flow-container">
+                            <div class="flow-step">
+                                <span class="step-label">Input</span>
+                                <div class="step-box">Segment Table</div>
+                            </div>
+                            <div class="flow-arrow">&rarr;</div>
+                            <div class="flow-step highlight-step">
+                                <span class="step-label">User Base</span>
+                                <div class="step-box highlight-box-aws">
+                                    <div class="box-title">G1~G18</div>
+                                    <div class="box-desc">Cookie ID</div>
+                                </div>
+                            </div>
+                            <div class="flow-arrow">&rarr;</div>
+                            <div class="flow-step">
+                                <span class="step-label">Output</span>
+                                <div class="step-box">Prediction Results</div>
+                            </div>
+                        </div>
+
+                        <!-- Cost Section -->
+                        <div class="cost-section-red">
+                            <div class="cost-row-red">
+                                <span class="cost-desc">Prediction Usage</span>
+                                <span class="cost-badge-red">0.15 per 1000 (20K Data)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- COST CALCULATOR SECTION -->
+        <section id="cost-calculator" class="animate-in delay-2">
+            <div class="workflow-grid">
+                <!-- Spacer for Grid Alignment -->
+                <div class="segment-table-connector" style="opacity: 0; pointer-events: none;">
+                    <div class="segment-box">Cost</div>
+                </div>
+
+                <!-- GCP Cost Column -->
+                <div class="workflow-column gcp-col cost-col">
+                    <div class="diagram-block">
+                        <div class="diagram-title">Cost Calculator</div>
+
+                        <!-- Training Fee: 100 * 0.33 -->
+                        <div class="cost-input-group">
+                            <label>Training Fee</label>
+                            <div class="input-wrapper">
+                                <input type="number" id="gcp-training-cost" value="100">
+                                <span class="multiplier-x">x</span>
+                                <input type="number" id="gcp-training-mult" class="multiplier-input" value="0.33"
+                                    step="0.01">
+                                <span class="unit-text"></span>
+                            </div>
+                        </div>
+
+                        <!-- Tuning Fee: 15 * 30 -->
+                        <div class="cost-input-group">
+                            <label>Tuning Fee</label>
+                            <div class="input-wrapper">
+                                <input type="number" id="gcp-tuning-cost" value="15">
+                                <span class="multiplier-x">x</span>
+                                <input type="number" id="gcp-tuning-mult" class="multiplier-input" value="30" step="1">
+                                <span class="unit-text">Days</span>
+                            </div>
+                        </div>
+
+                        <!-- Prediction Fee: 40 * 30 -->
+                        <div class="cost-input-group">
+                            <label>Prediction Fee</label>
+                            <div class="input-wrapper">
+                                <input type="number" id="gcp-prediction-cost" value="40">
+                                <span class="multiplier-x">x</span>
+                                <input type="number" id="gcp-prediction-mult" class="multiplier-input" value="30"
+                                    step="1">
+                                <span class="unit-text">Days</span>
+                            </div>
+                        </div>
+
+                        <div class="total-cost-display">
+                            <span>Total Monthly Cost:</span>
+                            <span class="cost-value" id="gcp-total">$1683</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AWS Cost Column -->
+                <div class="workflow-column aws-col cost-col">
+                    <div class="diagram-block">
+                        <div class="diagram-title">Cost Calculator</div>
+
+                        <!-- Training Fee: 12 * 1 -->
+                        <div class="cost-input-group">
+                            <label>Training Fee</label>
+                            <div class="input-wrapper">
+                                <input type="number" id="aws-training-cost" value="12">
+                                <span class="multiplier-x">x</span>
+                                <input type="number" id="aws-training-mult" class="multiplier-input" value="1"
+                                    step="0.01">
+                                <span class="unit-text"></span>
+                            </div>
+                        </div>
+
+                        <!-- Tuning Fee: 0 * 30 -->
+                        <div class="cost-input-group">
+                            <label>Tuning Fee</label>
+                            <div class="input-wrapper">
+                                <input type="number" id="aws-tuning-cost" value="0">
+                                <span class="multiplier-x">x</span>
+                                <input type="number" id="aws-tuning-mult" class="multiplier-input" value="30" step="1">
+                                <span class="unit-text">Days</span>
+                            </div>
+                        </div>
+
+                        <!-- Prediction Fee: 3 * 30 -->
+                        <div class="cost-input-group">
+                            <label>Prediction Fee</label>
+                            <div class="input-wrapper">
+                                <input type="number" id="aws-prediction-cost" value="3">
+                                <span class="multiplier-x">x</span>
+                                <input type="number" id="aws-prediction-mult" class="multiplier-input" value="30"
+                                    step="1">
+                                <span class="unit-text">Days</span>
+                            </div>
+                        </div>
+
+                        <div class="total-cost-display">
+                            <span>Total Monthly Cost:</span>
+                            <span class="cost-value" id="aws-total">$0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- RESULTS SECTION -->
+        <section id="results" class="animate-in delay-2">
+            <h2 class="section-title">Performance Results</h2>
+
+            <!-- Overall Recommendation Card -->
+            <!-- Overall Recommendation Card -->
+            <div class="recommendation-card">
+                <div class="rec-title">Overall Recommendation</div>
+                <div class="rec-core">AWS outperforms GCP in key conversion metrics</div>
+                <div class="rec-desc">Based on consistent A/B testing results across <span
+                        class="rec-highlight">Add-to-Cart</span> and <span class="rec-highlight">Purchase</span> metrics
+                </div>
+            </div>
+
+            <!-- High Level Stats -->
+            <h3 style="text-align:center; margin-bottom: 2rem; color: var(--text-secondary);">Similarity & Overlap</h3>
+            <div class="stats-container">
+                <div class="stat-card">
+                    <div class="stat-value">45%</div>
+                    <div class="stat-label">Similarity Ratio</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">62%</div>
+                    <div class="stat-label">Overlap Ratio</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">25%</div>
+                    <div class="stat-label">Rank Similarity</div>
+                </div>
+            </div>
+
+            <!-- Table 1 -->
+            <h3 style="margin-bottom: 1rem;">A/B Testing Results (10/23)</h3>
+            <div class="results-wrapper">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Solution</th>
+                            <th>Open Rate</th>
+                            <th>CTOR</th>
+                            <th>Add to Cart Ratio</th>
+                            <th>Purchase Ratio</th>
+                            <th>Magento Open Buyer</th>
+                            <th>Magento Click Buyer</th>
+                            <th>Magento Open QTY</th>
+                            <th>Magento Click QTY</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="provider-cell" style="color:var(--accent-aws)">AWS</td>
+                            <td class="winner-text">32%</td>
+                            <td>0.72%</td>
+                            <td class="winner-text">0.140%</td>
+                            <td class="winner-text">0.049%</td>
+                            <td class="winner-text">0.44%</td>
+                            <td>0%</td>
+                            <td class="winner-text">0.64%</td>
+                            <td>0%</td>
+                        </tr>
+                        <tr>
+                            <td class="provider-cell" style="color:var(--accent-gcp)">GCP</td>
+                            <td>31.55%</td>
+                            <td class="winner-text">1.36%</td>
+                            <td>0.098%</td>
+                            <td>0.016%</td>
+                            <td>0.39%</td>
+                            <td>0%</td>
+                            <td>0.55%</td>
+                            <td>0%</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Table 2 -->
+            <h3 style="margin-bottom: 1rem; margin-top: 3rem;">A/B Testing Results (11/20)</h3>
+            <div class="results-wrapper">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Solution</th>
+                            <th>Open Rate</th>
+                            <th>CTOR</th>
+                            <th>Add to Cart Ratio</th>
+                            <th>Purchase Ratio</th>
+                            <th>Magento Open Buyer</th>
+                            <th>Magento Click Buyer</th>
+                            <th>Magento Open QTY</th>
+                            <th>Magento Click QTY</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="provider-cell" style="color:var(--accent-aws)">AWS</td>
+                            <td>28.90%</td>
+                            <td class="winner-text">1.41%</td>
+                            <td class="winner-text">0.10%</td>
+                            <td>0.01%</td>
+                            <td class="winner-text">0.41%</td>
+                            <td class="winner-text">0.02%</td>
+                            <td class="winner-text">0.58%</td>
+                            <td class="winner-text">0.03%</td>
+                        </tr>
+                        <tr>
+                            <td class="provider-cell" style="color:var(--accent-gcp)">GCP</td>
+                            <td class="winner-text">29.14%</td>
+                            <td>1.34%</td>
+                            <td>0.04%</td>
+                            <td>0.01%</td>
+                            <td>0.34%</td>
+                            <td>0%</td>
+                            <td>0.41%</td>
+                            <td>0%</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
